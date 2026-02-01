@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TamaGotchi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+ 
+<div class="game">
+  <h1>TamaGotchi</h1>
+ 
+  <div class="pet-area">
+    <!-- PET -->
+    <div class="pet-box">
+      <img id="pet" src="../fotos/base.gif" alt="pet">
+      <!-- STATUS BUBBLE -->
+      <div id="status" class="bubble">👋 Hi! Your monkey is happy!</div>
+    </div>
+  </div>
+ 
+  <!-- STATS -->
+  <div class="stats">
+    <div>Age: <span id="age">0</span></div>
+    <div>Stage: <span id="stage">Monkey Egg</span></div>
+  </div>
+ 
+  <!-- BARS -->
+  <div class="bar">
+    Hunger
+    <div class="bar-bg"><div id="hunger" class="bar-fill"></div></div>
+  </div>
+ 
+  <div class="bar">
+    Energy
+    <div class="bar-bg"><div id="energy" class="bar-fill"></div></div>
+  </div>
+ 
+  <div class="bar">
+    Fun
+    <div class="bar-bg"><div id="fun" class="bar-fill"></div></div>
+  </div>
+ 
+  <!-- BUTTONS -->
+  <div class="buttons">
+    <button class="btn-feed" onclick="feed()">🍕</button>
+    <button class="btn-sleep" onclick="sleep()">😪</button>
+    <button class="btn-play" onclick="play()">👨🏾‍💻</button>
+    <button class="btn-reset" onclick="resetGame()">💥</button>
+    <button class="btn-closet" id="openClosetBtn">👕</button>
+  </div>
+ 
+  <!-- CLOSET OVERLAY -->
+  <div id="closetOverlay" class="closet-overlay">
+    <h3>Select Your Outfit</h3>
+    <div class="closet-outfits">
+      <img src="../fotos/batmanfit.gif" onclick="changeOutfit('outfit1')" alt="Batman">
+      <img src="../fotos/flashfit.gif" onclick="changeOutfit('outfit2')" alt="Flash">
+      <img src="../fotos/monkey.gif" onclick="changeOutfit('outfit3')" alt="Monkey">
+      <img src="../fotos/jokerfit.gif" onclick="changeOutfit('outfit4')" alt="Joker">
+      <img src="../fotos/base.gif" onclick="changeOutfit('outfit5')" alt="Base">
+      <img src="../fotos/shenronfit.gif" onclick="changeOutfit('outfit6')" alt="Shenron">
+    </div>
+    <button onclick="closeCloset()">Close</button>
+  </div>
+</div>
+ 
+<audio id="bgMusic" loop preload="auto">
+  <source src="backgroundmusc.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+ 
+<!-- AIM TRAINER MINIGAME -->
+<div id="aimTrainer" class="aim-trainer" style="display:none;">
+  <div id="target" class="target"></div>
+  <div id="scoreDisplay">Score: 0 / 10</div>
+</div>
+ 
+<script src="script.js"></script>
+<script src="music.js"></script>
+</body>
+</html>
+ 
